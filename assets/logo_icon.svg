@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Connected "neurons" climbing upward: data that keeps growing. Baby blue to lavender. -->
+  <defs>
+    <linearGradient id="rise" gradientUnits="userSpaceOnUse" x1="8" y1="56" x2="58" y2="8">
+      <stop offset="0" stop-color="#6FA8FF"/>
+      <stop offset="1" stop-color="#9B7BF7"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#rise)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 26 L45 29" stroke-width="2" stroke-opacity="0.35"/>          <!-- faint extra links, like a network -->
+    <path d="M10 50 L36 44 M24 38 L45 29" stroke-width="2" stroke-opacity="0.45"/>
+    <path d="M10 50 L24 38 L36 44 L54 14" stroke-width="3.5"/>                <!-- the rising line -->
+    <path d="M45.8 17.7 L54 14 L54.6 23" stroke-width="3.5"/>                 <!-- arrow tip -->
+  </g>
+  <g fill="url(#rise)">
+    <circle cx="10" cy="50" r="5"/>
+    <circle cx="24" cy="38" r="5"/>
+    <circle cx="36" cy="44" r="5"/>
+    <circle cx="45" cy="29" r="5"/>
+    <circle cx="10" cy="26" r="3" fill-opacity="0.5"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="10" cy="50" r="2"/>
+    <circle cx="24" cy="38" r="2"/>
+    <circle cx="36" cy="44" r="2"/>
+    <circle cx="45" cy="29" r="2"/>
+  </g>
+</svg>

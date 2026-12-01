@@ -1,0 +1,9 @@
+streamlit
+pandas
+openpyxl
+duckdb
+langgraph
+openai
+python-dotenv
+plotly
+pytest

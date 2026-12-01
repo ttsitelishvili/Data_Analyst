@@ -1,0 +1,212 @@
+[
+  {
+    "id": "q01_en",
+    "file": "shop_sales.csv",
+    "language": "en",
+    "question": "What was the total revenue (quantity times unit price) in October 2026?",
+    "expected": 14267.6
+  },
+  {
+    "id": "q01_ka",
+    "file": "shop_sales.csv",
+    "language": "ka",
+    "question": "რა იყო ჯამური შემოსავალი (რაოდენობა გამრავლებული ერთეულის ფასზე) 2026 წლის ოქტომბერში?",
+    "expected": 14267.6
+  },
+  {
+    "id": "q02_en",
+    "file": "shop_sales.csv",
+    "language": "en",
+    "question": "How many units were sold in Kutaisi in total?",
+    "expected": 5941
+  },
+  {
+    "id": "q02_ka",
+    "file": "shop_sales.csv",
+    "language": "ka",
+    "question": "ჯამში რამდენი ერთეული გაიყიდა ქუთაისში?",
+    "expected": 5941
+  },
+  {
+    "id": "q03_en",
+    "file": "shop_sales.csv",
+    "language": "en",
+    "question": "Which city had the highest total revenue?",
+    "expected": "Tbilisi"
+  },
+  {
+    "id": "q03_ka",
+    "file": "shop_sales.csv",
+    "language": "ka",
+    "question": "რომელ ქალაქში იყო ყველაზე მაღალი ჯამური შემოსავალი?",
+    "expected": "Tbilisi"
+  },
+  {
+    "id": "q04_en",
+    "file": "shop_sales.csv",
+    "language": "en",
+    "question": "How many sales rows have a negative quantity?",
+    "expected": 100
+  },
+  {
+    "id": "q04_ka",
+    "file": "shop_sales.csv",
+    "language": "ka",
+    "question": "რამდენ გაყიდვის სტრიქონს აქვს უარყოფითი რაოდენობა?",
+    "expected": 100
+  },
+  {
+    "id": "q05_en",
+    "file": "shop_sales.csv",
+    "language": "en",
+    "question": "How many units of Coca-Cola 0.5L were sold in total?",
+    "expected": 1405
+  },
+  {
+    "id": "q05_ka",
+    "file": "shop_sales.csv",
+    "language": "ka",
+    "question": "ჯამში რამდენი Coca-Cola 0.5L გაიყიდა?",
+    "expected": 1405
+  },
+  {
+    "id": "q06_en",
+    "file": "clinic_appointments.xlsx",
+    "language": "en",
+    "question": "What is the overall no-show rate in percent?",
+    "expected": 11.8
+  },
+  {
+    "id": "q06_ka",
+    "file": "clinic_appointments.xlsx",
+    "language": "ka",
+    "question": "რა არის საერთო გამოუცხადებლობის (no-show) მაჩვენებელი პროცენტებში?",
+    "expected": 11.8
+  },
+  {
+    "id": "q07_en",
+    "file": "clinic_appointments.xlsx",
+    "language": "en",
+    "question": "How many appointments did doctor Nino Beridze have?",
+    "expected": 1001
+  },
+  {
+    "id": "q07_ka",
+    "file": "clinic_appointments.xlsx",
+    "language": "ka",
+    "question": "რამდენი ვიზიტი ჰქონდა ექიმ ნინო ბერიძეს?",
+    "expected": 1001
+  },
+  {
+    "id": "q08_en",
+    "file": "clinic_appointments.xlsx",
+    "language": "en",
+    "question": "Which weekday has the highest no-show rate?",
+    "expected": "Monday"
+  },
+  {
+    "id": "q08_ka",
+    "file": "clinic_appointments.xlsx",
+    "language": "ka",
+    "question": "კვირის რომელ დღეს არის გამოუცხადებლობის ყველაზე მაღალი მაჩვენებელი?",
+    "expected": "Monday"
+  },
+  {
+    "id": "q09_en",
+    "file": "clinic_appointments.xlsx",
+    "language": "en",
+    "question": "What is the no-show rate in percent for appointments where a reminder was sent?",
+    "expected": 8.2
+  },
+  {
+    "id": "q09_ka",
+    "file": "clinic_appointments.xlsx",
+    "language": "ka",
+    "question": "რა არის გამოუცხადებლობის მაჩვენებელი პროცენტებში იმ ვიზიტებზე, სადაც შეხსენება გაიგზავნა?",
+    "expected": 8.2
+  },
+  {
+    "id": "q10_en",
+    "file": "clinic_appointments.xlsx",
+    "language": "en",
+    "question": "How many appointments were cancelled in August 2026?",
+    "expected": 60
+  },
+  {
+    "id": "q10_ka",
+    "file": "clinic_appointments.xlsx",
+    "language": "ka",
+    "question": "რამდენი ვიზიტი გაუქმდა 2026 წლის აგვისტოში?",
+    "expected": 60
+  },
+  {
+    "id": "q11_en",
+    "file": "ngo_events.xlsx",
+    "language": "en",
+    "question": "How many people attended events in Saburtalo in total?",
+    "expected": 2558
+  },
+  {
+    "id": "q11_ka",
+    "file": "ngo_events.xlsx",
+    "language": "ka",
+    "question": "ჯამში რამდენი ადამიანი დაესწრო ღონისძიებებს საბურთალოზე?",
+    "expected": 2558
+  },
+  {
+    "id": "q12_en",
+    "file": "ngo_events.xlsx",
+    "language": "en",
+    "question": "Which program reached the most attendees?",
+    "expected": "Youth Football"
+  },
+  {
+    "id": "q12_ka",
+    "file": "ngo_events.xlsx",
+    "language": "ka",
+    "question": "რომელმა პროგრამამ მოიცვა ყველაზე მეტი დამსწრე?",
+    "expected": "Youth Football"
+  },
+  {
+    "id": "q13_en",
+    "file": "ngo_events.xlsx",
+    "language": "en",
+    "question": "What is the total amount of all donations in GEL?",
+    "expected": 113270
+  },
+  {
+    "id": "q13_ka",
+    "file": "ngo_events.xlsx",
+    "language": "ka",
+    "question": "რა არის ყველა შემოწირულობის ჯამური თანხა ლარში?",
+    "expected": 113270
+  },
+  {
+    "id": "q14_en",
+    "file": "ngo_events.xlsx",
+    "language": "en",
+    "question": "How many events were held in 2026?",
+    "expected": 257
+  },
+  {
+    "id": "q14_ka",
+    "file": "ngo_events.xlsx",
+    "language": "ka",
+    "question": "რამდენი ღონისძიება ჩატარდა 2026 წელს?",
+    "expected": 257
+  },
+  {
+    "id": "q15_en",
+    "file": "ngo_events.xlsx",
+    "language": "en",
+    "question": "What is the total donation amount for the Digital Skills program?",
+    "expected": 27265
+  },
+  {
+    "id": "q15_ka",
+    "file": "ngo_events.xlsx",
+    "language": "ka",
+    "question": "რა არის შემოწირულობების ჯამური თანხა Digital Skills პროგრამისთვის?",
+    "expected": 27265
+  }
+]

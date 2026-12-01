@@ -1,0 +1,22 @@
+[server]
+maxUploadSize = 20  # MB, FR-1
+
+[browser]
+gatherUsageStats = false
+
+# Two color themes for the built-in widgets. Light is the default.
+# The rest of the look (glows, cards, header) is in style.css.
+[theme]
+base = "light"
+
+[theme.light]
+primaryColor = "#6F95F2"            # baby blue, a bit deeper so it reads on white
+backgroundColor = "#F7F9FF"         # white with a hint of blue
+secondaryBackgroundColor = "#EEF1FD"
+textColor = "#1E2A44"               # navy text
+
+[theme.dark]
+primaryColor = "#9CCBFF"            # baby blue
+backgroundColor = "#0A1120"         # deep navy
+secondaryBackgroundColor = "#111A2E"
+textColor = "#E8EDF4"
