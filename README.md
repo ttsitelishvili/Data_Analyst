@@ -31,6 +31,7 @@ write SQL <──(error, < 3 tries)── run query ──(3 errors)──> expl
 | File | What it does |
 | --- | --- |
 | `app.py` | Streamlit web app |
+| `browser_store.py` | Saves the last file and chat in the visitor's browser and restores them |
 | `agent/graph.py` | The LangGraph agent: the steps above and how they connect |
 | `agent/tools.py` | Load files, describe tables, run SQL safely, draw charts, write logs |
 | `agent/privacy.py` | Find and mask personal columns |
@@ -67,7 +68,11 @@ python tests/run_eval.py           # ask the agent all 30 questions and print th
 
 ## Privacy
 
-- Uploaded files are kept only in memory and disappear when the app stops.
+- On the server, uploaded files are kept only in memory and disappear when the app stops.
+- **Remember my file and chat** (on by default, in the sidebar): the last accepted file, its masking
+  choice and the chat are saved in the visitor's own browser (IndexedDB), never on the server.
+  Coming back in the same browser restores them. Switching it off deletes what was saved; do that
+  on a shared computer.
 - The model sees table structure, masked sample values and small aggregated results, never raw rows.
 - A private code → real name lookup stays in memory. Names typed in a question are swapped for
   their codes before the model sees them, and the real names are put back only on the user's screen.

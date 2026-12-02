@@ -12,6 +12,7 @@ from agent.glossary import delete_glossary_term, load_glossary, save_glossary_te
 from agent.graph import run_agent
 from agent.tools import DataStore, log_event
 
+import browser_store
 import ui
 
 SAMPLES = Path(__file__).parent / "data" / "samples"
@@ -33,6 +34,11 @@ SAMPLE_NAMES = {
         "ka": "🤝 ორგანიზაცია · ღონისძიებები და შემოწირულობები",
     },
 }
+
+
+def current_masks(store):
+    """Which columns are masked in each table: saved so a returning visitor gets the same."""
+    return {table: info["personal"] for table, info in store.tables.items()}
 
 
 def display_name(file_name, lang):
@@ -65,6 +71,10 @@ TEXT = {
     "en": {
         "intro": "Upload a spreadsheet and ask a question about it in English or Georgian.",
         "ai_note": "This is an AI. It can make mistakes, so it always shows how it got each answer.",
+        "remember": "💾 Remember my file and chat",
+        "remember_help": "Saved only in this browser, on this device. Switch off on a shared computer: "
+                         "it deletes what was saved.",
+        "restored": "Welcome back! Your last file and chat are restored.",
         "upload": "Upload a CSV or Excel file",
         "or_sample": "...or try a sample file",
         "profile": "Your data",
@@ -112,6 +122,10 @@ TEXT = {
     "ka": {
         "intro": "ატვირთეთ ცხრილი და დასვით კითხვა ქართულად ან ინგლისურად.",
         "ai_note": "ეს არის AI. შეიძლება შეცდეს, ამიტომ ყოველთვის აჩვენებს, როგორ მიიღო პასუხი.",
+        "remember": "💾 დაიმახსოვრე ჩემი ფაილი და საუბარი",
+        "remember_help": "ინახება მხოლოდ ამ ბრაუზერში, ამ მოწყობილობაზე. საერთო კომპიუტერზე გამორთეთ: "
+                         "შენახული წაიშლება.",
+        "restored": "კეთილი იყოს თქვენი დაბრუნება! ბოლო ფაილი და საუბარი აღდგენილია.",
         "upload": "ატვირთეთ CSV ან Excel ფაილი",
         "or_sample": "...ან სცადეთ სანიმუშო ფაილი",
         "profile": "თქვენი მონაცემები",
@@ -174,6 +188,19 @@ with st.sidebar:
     st.caption(t["theme_hint"])
     st.info(t["ai_note"])
 
+    def remember_changed():
+        """Off: delete what this browser saved. On: save what is open now."""
+        if not st.session_state.remember:
+            browser_store.forget()
+            st.session_state.saved_file = None
+        elif st.session_state.get("masking_accepted") and st.session_state.get("file_bytes"):
+            browser_store.save_all(st.session_state.file_name, st.session_state.file_bytes,
+                                   current_masks(st.session_state.store), st.session_state.messages,
+                                   st.session_state.history, st.session_state.store)
+
+    st.toggle(t["remember"], value=True, key="remember", help=t["remember_help"], on_change=remember_changed)
+    saved = browser_store.sync()  # the last file and chat from this browser, on a new visit
+
     st.subheader(t["glossary"])
     st.caption(t["glossary_help"])
     with st.form("glossary_form", clear_on_submit=True):
@@ -203,17 +230,40 @@ uploaded = col_upload.file_uploader(t["upload"], type=["csv", "xlsx"])
 sample_files = sorted(p.name for p in SAMPLES.glob("*.*")) if SAMPLES.exists() else []
 sample = col_sample.selectbox(t["or_sample"], ["—"] + sample_files, format_func=lambda name: display_name(name, lang))
 
-if uploaded is not None:
-    file_name, file_bytes = uploaded.name, uploaded.getvalue()
-elif sample != "—":
-    file_name, file_bytes = sample, (SAMPLES / sample).read_bytes()
-else:
-    file_name, file_bytes = None, None
-
 def start_fresh(store):
     """Use a newly built database: the old conversation no longer fits it."""
     version = st.session_state.get("store_version", 0) + 1  # resets the checkboxes below
     st.session_state.update(store=store, messages=[], history=[], store_version=version)
+
+
+# A returning visitor: rebuild their last file (with their masking choice) and chat.
+if saved and uploaded is None and sample == "—":
+    try:
+        store = DataStore()
+        store.add_file(saved["file_name"], saved["file_bytes"], mask_columns=saved["masks"])
+        start_fresh(store)
+        st.session_state.update(
+            file_name=saved["file_name"],
+            file_bytes=saved["file_bytes"],
+            saved_file=(saved["file_name"], saved["file_bytes"]),
+            masking_accepted=True,
+            messages=browser_store.unpack_messages(saved["messages"]),
+            history=browser_store.unpack_history(saved["history"], store),
+        )
+        log_event("restore", {"file": saved["file_name"], "tables": list(store.tables)})
+        st.toast(t["restored"])
+    except Exception as error:  # saved by an older version, or damaged: start clean
+        log_event("restore_failed", {"error": str(error)})
+        browser_store.forget()
+
+if uploaded is not None:
+    file_name, file_bytes = uploaded.name, uploaded.getvalue()
+elif sample != "—":
+    file_name, file_bytes = sample, (SAMPLES / sample).read_bytes()
+elif st.session_state.get("saved_file"):  # the file restored from this browser
+    file_name, file_bytes = st.session_state.saved_file
+else:
+    file_name, file_bytes = None, None
 
 
 # A new file means a fresh database and a fresh conversation.
@@ -222,7 +272,7 @@ if file_name and st.session_state.get("file_name") != file_name:
         store = DataStore()
         store.add_file(file_name, file_bytes)  # personal columns are found and masked here
         start_fresh(store)
-        st.session_state.update(file_name=file_name, masking_accepted=False)
+        st.session_state.update(file_name=file_name, file_bytes=file_bytes, masking_accepted=False)
         log_event("upload", {"file": file_name, "tables": list(store.tables)})
     except Exception as error:  # messy files must never crash the app (NFR-8)
         st.error(f"{t['error']}: {error}")
@@ -295,6 +345,9 @@ with st.expander(f"{t['profile']}: {display_name(file_name, lang)}", expanded=no
             start_fresh(store)
             log_event("masking", {"file": file_name, "masked": choices})  # column names only
         st.session_state.masking_accepted = True
+        st.session_state.saved_file = (file_name, file_bytes)
+        browser_store.save_all(file_name, file_bytes, current_masks(st.session_state.store),
+                               st.session_state.messages, st.session_state.history, st.session_state.store)
         st.rerun()
 
 if not st.session_state.masking_accepted:
@@ -410,3 +463,4 @@ if question:
         "sql": state.get("sql", "") if state.get("status") == "answered" else "",
         "answer": state.get("answer", ""),
     })
+    browser_store.save_chat(st.session_state.messages, st.session_state.history, store)
