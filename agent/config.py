@@ -1,6 +1,8 @@
-"""Settings for the agent, read from the .env file.
+"""Settings for the agent.
 
-Copy .env.example to .env and fill in your values. Never put keys in code.
+On your computer they come from the .env file: copy .env.example to .env and fill it in.
+On Streamlit Cloud they come from the app's Secrets (Manage app > Settings > Secrets).
+Never put keys in code.
 """
 
 import os
@@ -9,21 +11,42 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+def _setting(name, default=""):
+    """Read one setting: first the environment / .env file, then Streamlit secrets."""
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        import streamlit as st
+
+        secrets = st.secrets.to_dict()
+    except Exception:  # no secrets file, e.g. when running the tests
+        return default
+    if secrets.get(name):
+        return str(secrets[name])
+    # Also accept the key when it was pasted under a [section] heading by mistake.
+    for section in secrets.values():
+        if isinstance(section, dict) and section.get(name):
+            return str(section[name])
+    return default
+
+
 # Which AI model to use:
 #   "gemini" = Google Gemini (cloud, free tier)
 #   "openai" = OpenAI (cloud, paid)
 #   "ollama" = local model on this laptop (no internet)
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").lower()
+LLM_PROVIDER = _setting("LLM_PROVIDER", "gemini").lower()
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_API_KEY = _setting("GEMINI_API_KEY", "")
+GEMINI_MODEL = _setting("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+OPENAI_API_KEY = _setting("OPENAI_API_KEY", "")
+OPENAI_MODEL = _setting("OPENAI_MODEL", "gpt-4o-mini")
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/v1")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+OLLAMA_URL = _setting("OLLAMA_URL", "http://localhost:11434/v1")
+OLLAMA_MODEL = _setting("OLLAMA_MODEL", "qwen2.5:7b")
 
 # Limits from the requirements
 MAX_FILE_MB = 20          # FR-1
