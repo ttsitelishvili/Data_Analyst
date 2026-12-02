@@ -18,7 +18,11 @@ def get_client():
     if _client is None:
         if config.LLM_PROVIDER == "gemini":
             if not config.GEMINI_API_KEY:
-                raise ValueError("No Gemini key found. Add GEMINI_API_KEY=... to the .env file and save it.")
+                raise ValueError(
+                    "No Gemini key found. On your computer: add GEMINI_API_KEY=... to the .env file. "
+                    'On Streamlit Cloud: add GEMINI_API_KEY = "..." under Manage app > Settings > Secrets, '
+                    "then reboot the app."
+                )
             # The free tier allows only a few requests per minute. If we hit the limit,
             # the client waits a bit longer each time and tries again (up to 5 times).
             _client = OpenAI(base_url=config.GEMINI_URL, api_key=config.GEMINI_API_KEY, max_retries=5)
